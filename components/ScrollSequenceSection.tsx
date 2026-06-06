@@ -173,7 +173,7 @@ export default function ScrollSequenceSection() {
       {!isLoaded && (
         <div className="fixed inset-0 bg-[#050505] z-50 flex flex-col justify-center items-center select-none">
           <span className="font-light tracking-[0.5em] uppercase text-[11px] text-[#E8DDD0]/60 mb-4">
-            AVANTÉ RENDER SEQUENCE
+            VILLA NOIR RENDER SEQUENCE
           </span>
           <div className="w-48 h-[1px] bg-white/10 relative overflow-hidden">
             <div 

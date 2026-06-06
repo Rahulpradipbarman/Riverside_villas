@@ -20,7 +20,7 @@ const cormorantGaramond = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'Avanté Properties | Extraordinary by Design',
+  title: 'Villa Noir Properties | Extraordinary by Design',
   description: 'Curated luxury residences designed for timeless living.',
 };
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import SectionWrapper from '@/components/SectionWrapper';
 import { EASE_PHYSICS, EASE_LUXURY } from '@/lib/motion';
 
@@ -25,9 +26,9 @@ export default function MobileShowcase() {
         {/* Floating Phones Showcase Container */}
         <div className="flex flex-wrap justify-center gap-12 md:gap-20 relative z-20 w-full select-none">
           {[
-            { img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=500', delay: 0, yOffset: -20 },
-            { img: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=500', delay: 0.3, yOffset: 15 },
-            { img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=500', delay: 0.6, yOffset: -5 }
+            { img: '/mobile-showcase/mobile_villa_exterior.png', delay: 0, yOffset: -20, label: 'Collection Listing', title: 'Twilight Exterior' },
+            { img: '/mobile-showcase/mobile_glass_facade.png', delay: 0.3, yOffset: 15, label: 'Design System', title: 'Glass Pavilion' },
+            { img: '/mobile-showcase/mobile_warm_interior.png', delay: 0.6, yOffset: -5, label: 'Virtual Tour', title: 'Oceanfront Living' }
           ].map((device, idx) => (
             <motion.div
               key={idx}
@@ -56,20 +57,23 @@ export default function MobileShowcase() {
                 
                 {/* Simulated Screen */}
                 <div className="relative w-full h-full rounded-[28px] overflow-hidden">
-                  <img 
+                  <Image 
                     src={device.img} 
-                    alt="App Visual Mockup Portfolio View" 
-                    className="w-full h-full object-cover scale-105" 
+                    alt="App Visual Mockup Portfolio View"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    quality={100}
+                    className="object-cover scale-105" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40 pointer-events-none" />
                   
                   {/* Internal Labels */}
-                  <div className="absolute bottom-6 left-6 right-6">
+                  <div className="absolute bottom-6 left-6 right-6 pointer-events-none">
                     <span className="text-[8px] tracking-[0.2em] text-accent-beige uppercase font-mono">
-                      Collection Listing
+                      {device.label}
                     </span>
-                    <p className="text-xs font-light text-white tracking-wide mt-1">
-                      Previewing Private Estate
+                    <p className="text-xs font-light text-white tracking-wide mt-1 drop-shadow-md">
+                      {device.title}
                     </p>
                   </div>
                 </div>

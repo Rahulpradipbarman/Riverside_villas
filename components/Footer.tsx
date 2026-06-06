@@ -8,7 +8,7 @@ export default function Footer() {
         
         {/* Brand Block */}
         <div className="flex flex-col space-y-4">
-          <span className="font-semibold tracking-[0.3em] text-lg uppercase text-white">AVANTÉ</span>
+          <span className="font-semibold tracking-[0.3em] text-lg uppercase text-white">VILLA NOIR</span>
           <p className="text-xs tracking-wide text-white/40 font-light max-w-xs leading-relaxed">
             Curated architectural structures designed to deliver custom, immersive living experiences.
           </p>
@@ -38,7 +38,7 @@ export default function Footer() {
 
       {/* Baseline legal links strip */}
       <div className="border-t border-white/[0.04] pt-12 flex flex-col sm:flex-row justify-between text-white/30 text-[9px] tracking-[0.2em] uppercase gap-4 sm:gap-0 max-w-[1400px] mx-auto font-mono">
-        <span>© {new Date().getFullYear()} AVANTÉ Properties. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} VILLA NOIR Properties. All rights reserved.</span>
         <div className="flex gap-8">
           <a href="#privacy" className="hover:text-white transition-colors duration-500 ease-luxury">Privacy Policy</a>
           <a href="#terms" className="hover:text-white transition-colors duration-500 ease-luxury">Terms of Use</a>
