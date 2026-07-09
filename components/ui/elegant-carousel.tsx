@@ -51,13 +51,15 @@ const slides: SlideData[] = [
 export default function ElegantCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  // Removed unused direction state
   const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
   const touchEndX = useRef(0);
+  const touchEndY = useRef(0);
 
   const SLIDE_DURATION = 6000;
   const TRANSITION_DURATION = 800;
@@ -65,7 +67,6 @@ export default function ElegantCarousel() {
   const goToSlide = useCallback(
     (index: number, dir?: 'next' | 'prev') => {
       if (isTransitioning || index === currentIndex) return;
-      setDirection(dir || (index > currentIndex ? 'next' : 'prev'));
       setIsTransitioning(true);
       setProgress(0);
 
@@ -111,16 +112,22 @@ export default function ElegantCarousel() {
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
+    touchStartY.current = e.targetTouches[0].clientY;
+    touchEndX.current = touchStartX.current;
+    touchEndY.current = touchStartY.current;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
     touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
   };
 
   const handleTouchEnd = () => {
-    const diff = touchStartX.current - touchEndX.current;
-    if (Math.abs(diff) > 60) {
-      if (diff > 0) goNext();
+    const diffX = touchStartX.current - touchEndX.current;
+    const diffY = touchStartY.current - touchEndY.current;
+    
+    if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 0) goNext();
       else goPrev();
     }
   };
@@ -181,7 +188,7 @@ export default function ElegantCarousel() {
             </p>
 
             {/* Navigation Arrows */}
-            <div className="carousel-nav-arrows">
+            <div className="carousel-nav-arrows hidden md:flex">
               <button
                 onClick={goPrev}
                 className="carousel-arrow-btn"

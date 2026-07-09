@@ -77,7 +77,9 @@ export default function FeaturedProperty() {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
   const touchEndX = useRef(0);
+  const touchEndY = useRef(0);
 
   const SLIDE_DURATION = 6000;
   const TRANSITION_DURATION = 800;
@@ -130,16 +132,22 @@ export default function FeaturedProperty() {
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
+    touchStartY.current = e.targetTouches[0].clientY;
+    touchEndX.current = touchStartX.current;
+    touchEndY.current = touchStartY.current;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
     touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
   };
 
   const handleTouchEnd = () => {
-    const diff = touchStartX.current - touchEndX.current;
-    if (Math.abs(diff) > 60) {
-      if (diff > 0) goNext();
+    const diffX = touchStartX.current - touchEndX.current;
+    const diffY = touchStartY.current - touchEndY.current;
+    
+    if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 0) goNext();
       else goPrev();
     }
   };
@@ -159,10 +167,10 @@ export default function FeaturedProperty() {
       <SectionWrapper 
         theme="secondary" 
         withPadding={false} 
-        className="h-screen w-full relative z-20 !bg-transparent overflow-hidden"
+        className="min-h-screen lg:h-screen w-full relative z-20 !bg-transparent overflow-hidden"
       >
         <div
-          className="w-full h-full flex flex-col"
+          className="w-full min-h-full flex flex-col"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={handleTouchStart}
@@ -177,7 +185,7 @@ export default function FeaturedProperty() {
             }}
           />
 
-          <div className="flex-1 w-full flex flex-col lg:flex-row items-center relative z-10 px-8 md:px-16 lg:px-24 pt-20">
+          <div className="flex-1 w-full flex flex-col lg:flex-row items-center relative z-10 px-8 md:px-16 lg:px-24 pt-20 pb-8 lg:pb-0">
             {/* Left: Text Content */}
             <div className="w-full lg:w-1/2 flex flex-col justify-center pr-0 lg:pr-16 mb-12 lg:mb-0 h-full">
               <div className="max-w-xl">
@@ -227,7 +235,7 @@ export default function FeaturedProperty() {
                 </p>
 
                 {/* Navigation Arrows */}
-                <div className="flex items-center gap-4">
+                <div className="hidden md:flex items-center gap-4">
                   <button
                     onClick={goPrev}
                     className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors duration-300"
@@ -283,12 +291,12 @@ export default function FeaturedProperty() {
           </div>
 
           {/* Progress Indicators */}
-          <div className="absolute bottom-0 left-0 w-full h-24 flex items-center px-8 md:px-16 lg:px-24 gap-4 z-20">
+          <div className="relative lg:absolute bottom-0 left-0 w-full h-auto lg:h-24 flex items-center px-8 md:px-16 lg:px-24 py-8 lg:py-0 gap-4 z-20 overflow-x-auto flex-nowrap [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {slides.map((slide, index) => (
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
-                className="flex-1 flex flex-col gap-2 group"
+                className="flex-none w-32 md:w-40 lg:flex-1 lg:w-auto flex flex-col gap-2 group"
                 aria-label={`Go to slide ${index + 1}`}
               >
                 <div className="w-full h-[2px] bg-white/10 relative overflow-hidden">
