@@ -65,7 +65,7 @@ export default function ElegantCarousel() {
   const TRANSITION_DURATION = 800;
 
   const goToSlide = useCallback(
-    (index: number, dir?: 'next' | 'prev') => {
+    (index: number) => {
       if (isTransitioning || index === currentIndex) return;
       setIsTransitioning(true);
       setProgress(0);
@@ -82,12 +82,12 @@ export default function ElegantCarousel() {
 
   const goNext = useCallback(() => {
     const nextIndex = (currentIndex + 1) % slides.length;
-    goToSlide(nextIndex, 'next');
+    goToSlide(nextIndex);
   }, [currentIndex, goToSlide]);
 
   const goPrev = useCallback(() => {
     const prevIndex = (currentIndex - 1 + slides.length) % slides.length;
-    goToSlide(prevIndex, 'prev');
+    goToSlide(prevIndex);
   }, [currentIndex, goToSlide]);
 
   useEffect(() => {
